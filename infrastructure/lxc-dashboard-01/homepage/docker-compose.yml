@@ -1,0 +1,25 @@
+services:
+  homepage:
+    image: ghcr.io/gethomepage/homepage:latest
+    container_name: homepage
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "8082:3000"
+    volumes:
+      - /home/davy/docker_volumes/homepage:/app/config
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /mnt/nfs-share/images/:/app/public/images
+      - /mnt/nfs-share/icons/:/app/public/icons
+    env_file:
+      - .env
+    environment:
+      - HOMEPAGE_ALLOWED_HOSTS=${HOMEPAGE_ALLOWED_HOSTS}
+      - PUID=1000
+      - PGID=1000
+    networks:
+      - dashboard_network
+networks:
+  dashboard_network:
+    external: true
+    name: dashboard_network

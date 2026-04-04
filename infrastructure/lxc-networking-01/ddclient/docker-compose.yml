@@ -1,0 +1,17 @@
+services:
+  ddclient:
+    image: lscr.io/linuxserver/ddclient:latest
+    container_name: ddclient
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Chicago
+    volumes:
+      - /home/davy/docker_volumes/ddclient:/config
+    restart: unless-stopped
+    networks:
+      - networking_network
+networks:
+  networking_network:
+    external: true
+    name: networking_network

@@ -1,0 +1,19 @@
+services:
+  filebrowser:
+    image: hurlenko/filebrowser:latest
+    container_name: filebrowser
+    restart: unless-stopped
+    ports:
+      - "8081:8080"
+    volumes:
+      - /home/davy/docker_volumes:/data
+      - /home/davy/docker_volumes/filebrowser/config:/config
+    environment:
+      - PUID=1000
+      - PGID=1000
+    networks:
+      - dashboard_network
+networks:
+  dashboard_network:
+    external: true
+    name: dashboard_network

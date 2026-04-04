@@ -1,0 +1,23 @@
+services:
+  speedtest-tracker:
+    image: lscr.io/linuxserver/speedtest-tracker:latest
+    container_name: speedtest-tracker
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - TZ=America/Chicago
+      - APP_KEY=${SPEEDTEST_APP_KEY}
+      - APP_URL=http://192.168.1.191:8765
+      - DB_CONNECTION=sqlite
+      - SPEEDTEST_SCHEDULE=0 * * * *
+    volumes:
+      - /home/davy/docker_volumes/monitoring/data/speedtest-tracker:/config
+    ports:
+      - "3002:80"
+    networks:
+      - monitoring_network
+networks:
+  monitoring_network:
+    external: true
+    name: monitoring_network

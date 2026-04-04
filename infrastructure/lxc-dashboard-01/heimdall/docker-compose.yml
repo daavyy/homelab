@@ -1,0 +1,19 @@
+services:
+  heimdall:
+    image: linuxserver/heimdall:2.7.6
+    container_name: heimdall
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=America/Chicago
+    volumes:
+      - /home/davy/docker_volumes/heimdall/config:/config
+    ports:
+      - "8083:80"
+    restart: unless-stopped
+    networks:
+      - dashboard_network
+networks:
+  dashboard_network:
+    external: true
+    name: dashboard_network

@@ -1,0 +1,13 @@
+services:  
+  openspeedtest:
+    image: openspeedtest/latest
+    container_name: openspeedtest
+    restart: unless-stopped
+    ports:
+      - "3003:3000"
+    networks:
+      - monitoring_network
+networks:
+  monitoring_network:
+    external: true
+    name: monitoring_network

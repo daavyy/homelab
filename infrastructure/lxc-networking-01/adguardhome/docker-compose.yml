@@ -1,0 +1,20 @@
+services:
+  adguardhome:
+    image: adguard/adguardhome
+    container_name: adguardhome
+    volumes:
+      - /home/davy/docker_volumes/adguardhome/work:/opt/adguardhome/work
+      - /home/davy/docker_volumes/adguardhome/config:/opt/adguardhome/conf
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "88:80/tcp"
+      - "9443:443/tcp"
+      - "3010:3000/tcp"
+    restart: unless-stopped
+    networks:
+      - networking_network
+networks:
+  networking_network:
+    external: true
+    name: networking_network

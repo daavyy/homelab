@@ -1,0 +1,15 @@
+services:
+  uptime-kuma:
+    image: louislam/uptime-kuma:2
+    container_name: uptime-kuma
+    restart: unless-stopped
+    volumes:
+      - /home/davy/docker_volumes/monitoring/data/uptime-kuma:/app/data
+    ports:
+      - "3001:3001"
+    networks:
+      - monitoring_network
+networks:
+  monitoring_network:
+    external: true
+    name: monitoring_network

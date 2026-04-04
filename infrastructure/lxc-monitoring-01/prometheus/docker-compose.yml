@@ -1,0 +1,47 @@
+services:
+  prometheus:
+    image: prom/prometheus
+    container_name: prometheus
+    user: "1000:1000"
+    restart: unless-stopped
+    volumes:
+      - /home/davy/docker_volumes/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+      - /home/davy/docker_volumes/monitoring/data/prometheus:/prometheus
+    ports:
+      - "9090:9090"
+    networks:
+      - monitoring_network
+
+  node-exporter:
+    image: prom/node-exporter:latest
+    container_name: node-exporter
+    restart: unless-stopped
+    volumes:
+      - /proc:/host/proc:ro
+      - /sys:/host/sys:ro
+      - /:/rootfs:ro
+    command:
+      - '--path.procfs=/host/proc'
+      - '--path.rootfs=/rootfs'
+      - '--path.sysfs=/host/sys'
+    networks:
+      - monitoring_network
+
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:latest
+    container_name: cadvisor
+    restart: unless-stopped
+    privileged: true
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+      - /dev/disk/:/dev/disk:ro
+    networks:
+      - monitoring_network
+
+networks:
+  monitoring_network:
+    external: true
+    name: monitoring_network

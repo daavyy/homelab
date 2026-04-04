@@ -1,0 +1,18 @@
+# Ignore everything by default
+*
+
+# But do NOT ignore the folders themselves
+!**/
+
+# Do NOT ignore these specific file types
+!*.yml
+!*.yaml
+!README.md
+!.gitignore
+
+# Specifically block sensitive/heavy stuff just in case
+.env
+.env.*
+**/data/
+**/db/
+**/logs/

@@ -1,0 +1,20 @@
+services:
+  pulse:
+    image: rcourtman/pulse:latest
+    container_name: pulse
+    restart: unless-stopped
+    ports:
+      - "3005:7655"
+    volumes:
+      - /home/davy/docker_volumes/monitoring/data/pulse:/data
+    env_file:
+      - .env
+    environment:
+      - USERNAME=${PULSE_AUTH_USER}
+      - PASSWORD=${PULSE_AUTH_PASS}
+    networks:
+      - monitoring_network
+networks:
+  monitoring_network:
+    external: true
+    name: monitoring_network

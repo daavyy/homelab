@@ -1,0 +1,9 @@
+services:
+  stirling-pdf:
+    image: stirlingtools/stirling-pdf:latest
+    container_name: stirling-pdf
+    ports:
+      - '8085:8080'
+    volumes:
+      - /home/davy/docker_volumes/stirlingpdf:/configs
+    restart: unless-stopped

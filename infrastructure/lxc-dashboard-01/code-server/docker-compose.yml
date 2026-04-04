@@ -1,0 +1,23 @@
+services:
+  code-server:
+    image: lscr.io/linuxserver/code-server:latest
+    container_name: code-server
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Etc/UTC
+      - SUDO_PASSWORD=${SUDO_PASSWORD}
+      - DEFAULT_WORKSPACE=/config/workspace
+    volumes:
+      - /home/davy/docker_volumes/code-server/config:/config
+      - /home/davy/:/home/davy/
+    ports:
+      - "8084:8443"
+    networks:
+      - dashboard_network
+networks:
+  dashboard_network:
+    name: dashboard_network
